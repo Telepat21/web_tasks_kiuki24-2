@@ -123,7 +123,7 @@
       var pace = parseFloat(calc.elements.pace.value);
       var sunset = calc.elements.sunset.value.split(':');
 
-      /* Правило Нейсміта + 25 % на привали. */
+      // Правило Нейсміта + 25 % на привали.
       var hours = (distance / 5 + ascent / 600) * pace * 1.25;
       var sunsetMinutes = parseInt(sunset[0], 10) * 60 + parseInt(sunset[1], 10);
       var latestStart = sunsetMinutes - Math.round(hours * 60) - 60;
