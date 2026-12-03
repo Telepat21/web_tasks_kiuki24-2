@@ -35,7 +35,6 @@ h2 {
   max-width: 700px;
 }
 
-/* Дві колонки: галерея + панель; на вузьких екранах одна під одною */
 .layout {
   display: flex;
   flex-wrap: wrap;
@@ -59,19 +58,17 @@ h2 {
   min-width: 0;
 }
 
-/* sticky: панель лишається на екрані під час прокрутки галереї */
 .panel {
   flex: 0 1 300px;
   position: sticky;
   top: 16px;
 }
 
-/* ---------- Галерея ---------- */
 .gallery {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: photo;   /* лічильник для номерів позицій */
+  counter-reset: photo;
 }
 
 .gallery li {
@@ -80,12 +77,11 @@ h2 {
   padding: 12px 12px 12px 52px;
   border: 2px solid transparent;
   border-radius: 8px;
-  overflow-x: auto;       /* широке фото не ламає сторінку */
-  cursor: pointer;
+  overflow-x: auto;
+  cursor: grab;
   transition: background-color 0.2s, border-color 0.2s;
 }
 
-/* номер позиції; оновлюється сам після перестановки */
 .gallery li::before {
   counter-increment: photo;
   content: counter(photo);
@@ -111,7 +107,6 @@ h2 {
   outline-offset: 2px;
 }
 
-/* вибране зображення */
 .gallery li.selected {
   border-color: #f0a500;
   background-color: #fff8e1;
@@ -121,12 +116,16 @@ h2 {
   background-color: #f0a500;
 }
 
+.gallery li.dragging {
+  border-style: dashed;
+  border-color: #66c84e;
+  opacity: 0.4;
+}
+
 .gallery figure {
   margin: 0;
 }
 
-/* ширину й висоту не задаємо в CSS, щоб їх змінював скрипт;
-   content-box: рамка додається зовні й не зменшує саме фото */
 .gallery img {
   display: block;
   box-sizing: content-box;
@@ -139,7 +138,6 @@ h2 {
   font-style: italic;
 }
 
-/* ---------- Панель керування ---------- */
 .status {
   min-height: 2.6em;
   margin: 0 0 12px;

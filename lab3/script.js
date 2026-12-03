@@ -1,6 +1,6 @@
 'use strict';
 
-// ---------- Елементи сторінки ----------
+// Елементи сторінки
 const gallery = document.getElementById('gallery');
 const btnUp = document.getElementById('btn-up');
 const btnDown = document.getElementById('btn-down');
@@ -15,10 +15,9 @@ const inputHeight = document.getElementById('img-height');
 const inputBorder = document.getElementById('img-border');
 const inputAlt = document.getElementById('img-alt');
 
-// Пункт списку <li>, який зараз вибрано (null — нічого не вибрано)
 let selected = null;
 
-// ---------- Допоміжні функції ----------
+// Допоміжні функції 
 function getImage(item) {
   return item.querySelector('img');
 }
@@ -28,12 +27,9 @@ function getCaption(item) {
 }
 
 function getBorderWidth(img) {
-  // getComputedStyle повертає підсумковий стиль, навіть якщо він заданий у CSS-файлі
   return parseInt(getComputedStyle(img).borderTopWidth, 10);
 }
 
-// Запам'ятовуємо початкові параметри кожного фото в data-атрибутах,
-// щоб кнопка «Скинути параметри» могла їх відновити
 function saveOriginalParams() {
   for (const item of gallery.children) {
     const img = getImage(item);
@@ -44,7 +40,7 @@ function saveOriginalParams() {
   }
 }
 
-// ---------- Вибір зображення ----------
+// Вибір зображення
 function selectItem(item) {
   if (selected) {
     selected.classList.remove('selected');
@@ -59,7 +55,6 @@ function selectItem(item) {
   updateControls();
 }
 
-// Переносимо параметри вибраного фото у поля форми
 function fillForm() {
   const img = getImage(selected);
   inputWidth.value = img.width;
@@ -69,7 +64,6 @@ function fillForm() {
   formError.textContent = '';
 }
 
-// Вмикаємо/вимикаємо кнопки та оновлюємо підказку
 function updateControls() {
   if (!selected) {
     btnUp.disabled = true;
@@ -88,12 +82,11 @@ function updateControls() {
   statusText.textContent = `Вибрано: «${getImage(selected).alt}», позиція ${position} з ${items.length}`;
 }
 
-// ---------- Переміщення ----------
+// Переміщення
 function moveUp() {
   const previous = selected.previousElementSibling;
   if (!previous) return;
 
-  // insertBefore переносить уже наявний вузол, а не копіює його
   gallery.insertBefore(selected, previous);
   afterMove();
 }
@@ -111,9 +104,7 @@ function afterMove() {
   selected.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-// ---------- Зміна параметрів ----------
-
-// Текст помилки за об'єктом validity поля
+// Валідація
 function getErrorMessage(input) {
   const label = document.querySelector(`label[for="${input.id}"]`).textContent;
 
@@ -125,7 +116,6 @@ function getErrorMessage(input) {
 }
 
 function applyParam(input) {
-  // validity.valid перевіряє min, max, required, тип поля
   if (!input.validity.valid) {
     formError.textContent = getErrorMessage(input);
     return;
@@ -168,15 +158,13 @@ function resetParams() {
   updateControls();
 }
 
-// ---------- Обробники подій ----------
-
-// Делегування: один обробник на весь список замість окремого на кожне фото
+// Обробка подій
 gallery.addEventListener('click', (event) => {
   const item = event.target.closest('li');
   if (item) selectItem(item);
 });
 
-// Вибір з клавіатури: Tab до фото, потім Enter або пробіл
+// Вибір з клавіатури
 gallery.addEventListener('keydown', (event) => {
   const item = event.target.closest('li');
   if (!item) return;
@@ -187,16 +175,52 @@ gallery.addEventListener('keydown', (event) => {
   }
 });
 
+// Drag and Drop
+let dragged = null;
+
+gallery.addEventListener('dragstart', (event) => {
+  dragged = event.target.closest('li');
+  if (!dragged) return;
+
+  selectItem(dragged);
+  dragged.classList.add('dragging');
+  event.dataTransfer.effectAllowed = 'move';
+  // Firefox починає перетягування, лише якщо в dataTransfer є дані
+  event.dataTransfer.setData('text/plain', getImage(dragged).alt);
+});
+
+gallery.addEventListener('dragover', (event) => {
+  if (!dragged) return;
+
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'move';
+
+  const target = event.target.closest('li');
+  if (!target || target === dragged) return;
+
+  const rect = target.getBoundingClientRect();
+  const isUpperHalf = event.clientY < rect.top + rect.height / 2;
+  gallery.insertBefore(dragged, isUpperHalf ? target : target.nextElementSibling);
+  updateControls();
+});
+
+gallery.addEventListener('drop', (event) => event.preventDefault());
+
+gallery.addEventListener('dragend', () => {
+  if (!dragged) return;
+  dragged.classList.remove('dragging');
+  dragged = null;
+  updateControls();
+});
+
 btnUp.addEventListener('click', moveUp);
 btnDown.addEventListener('click', moveDown);
 btnReset.addEventListener('click', resetParams);
 
-// Подія input спрацьовує на кожну зміну поля, тому фото змінюється одразу
 form.addEventListener('input', (event) => {
   if (selected) applyParam(event.target);
 });
 
-// Enter у полі не повинен перезавантажувати сторінку
 form.addEventListener('submit', (event) => event.preventDefault());
 
 saveOriginalParams();

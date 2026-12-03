@@ -5,58 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Фотогалерея клубу «Вершина»</title>
   <link rel="stylesheet" href="style.css">
-  <!-- defer: скрипт виконається після того, як браузер розбере весь HTML -->
   <script src="script.js" defer></script>
 </head>
 <body>
 
   <header class="site-header">
     <h1>Фотогалерея клубу «Вершина»</h1>
-    <p>Клацніть на фото, щоб вибрати його. Потім змініть його місце кнопками
-      «Вище» / «Нижче» або налаштуйте параметри на панелі праворуч.</p>
   </header>
 
   <main class="layout">
 
-    <!-- ===== Галерея: зображення розміщені вертикально ===== -->
     <section class="gallery-section">
       <h2>Галерея</h2>
 
       <ol id="gallery" class="gallery">
-        <li tabindex="0">
+        <li tabindex="0" draggable="true">
           <figure>
-            <img src="assets/mountains.svg" width="300" height="200" alt="Світанок у Карпатах">
+            <img draggable="false" src="assets/mountains.svg" width="300" height="200" alt="Світанок у Карпатах">
             <figcaption>Світанок у Карпатах</figcaption>
           </figure>
         </li>
-        <li tabindex="0">
+        <li tabindex="0" draggable="true">
           <figure>
-            <img src="assets/lake.svg" width="300" height="200" alt="Гірське озеро">
+            <img draggable="false" src="assets/lake.svg" width="300" height="200" alt="Гірське озеро">
             <figcaption>Гірське озеро</figcaption>
           </figure>
         </li>
-        <li tabindex="0">
+        <li tabindex="0" draggable="true">
           <figure>
-            <img src="assets/forest.svg" width="300" height="200" alt="Смерековий ліс">
+            <img draggable="false" src="assets/forest.svg" width="300" height="200" alt="Смерековий ліс">
             <figcaption>Смерековий ліс</figcaption>
           </figure>
         </li>
-        <li tabindex="0">
+        <li tabindex="0" draggable="true">
           <figure>
-            <img src="assets/campfire.svg" width="300" height="200" alt="Вогнище під зорями">
+            <img draggable="false" src="assets/campfire.svg" width="300" height="200" alt="Вогнище під зорями">
             <figcaption>Вогнище під зорями</figcaption>
           </figure>
         </li>
-        <li tabindex="0">
+        <li tabindex="0" draggable="true">
           <figure>
-            <img src="assets/tent.svg" width="300" height="200" alt="Табір біля річки">
+            <img draggable="false" src="assets/tent.svg" width="300" height="200" alt="Табір біля річки">
             <figcaption>Табір біля річки</figcaption>
           </figure>
         </li>
       </ol>
     </section>
 
-    <!-- ===== Панель керування ===== -->
     <aside class="panel">
       <h2>Керування</h2>
 
@@ -68,7 +63,6 @@
       </div>
 
       <form id="params-form" autocomplete="off">
-        <!-- disabled на fieldset вимикає всі поля всередині, поки фото не вибрано -->
         <fieldset id="params" disabled>
           <legend>Параметри зображення</legend>
 
