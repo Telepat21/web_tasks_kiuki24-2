@@ -1,0 +1,56 @@
+body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 20px;
+    margin: 30px;
+}
+
+.poll {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+}
+
+.poll p {
+    margin: 0 0 6px;
+}
+
+.poll label {
+    margin-left: 10px;
+    line-height: 1.6;
+}
+
+.poll input[type="submit"] {
+    font-size: 18px;
+    margin-top: 4px;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 6px 0;
+}
+
+th, td {
+    padding: 3px 10px;
+    text-align: left;
+}
+
+th {
+    border-bottom: 1px solid #999;
+}
+
+.bar {
+    height: 12px;
+    background: #4a7bd0;
+}
+
+.msg {
+    color: green;
+}
+
+.msg.error {
+    color: #c00;
+}
+
+.links {
+    font-size: 16px;
+}
