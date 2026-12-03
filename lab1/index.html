@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Студент групи КІУКІ-24-2 Максимович Роман">
+  <title>Лабораторна робота №1</title>
+</head>
+<body>
+
+<table width="100%" border="1">
+
+  <tr>
+    <td width="70%" valign="top">
+        <h1 align="center">Основний розділ</h1>
+
+        <!-- оформлений текст -->
+        <table width="100%" border="1">
+          <tr>
+            <td>
+                <h2>1. Основна тригонометрична тотожність:</h2>
+
+                <p>
+                  <i>cos</i><sup>2</sup><b>&alpha;</b> + <i>sin</i><sup>2</sup><b>&alpha;</b> = 1
+                  <br>
+                  Приклад суворої нерівності: &alpha;&lt;&beta;.
+                  <br>
+                  Нестрога нерівність &alpha;&le;&beta; означає, що
+                  або &alpha;&lt;&beta;, або &alpha;=&beta;.
+                </p>
+            </td>
+          </tr>
+        </table>
+
+        <br>
+
+        <!-- дворівневий список -->
+        <table width="100%" border="1">
+          <tr>
+            <td>
+                <h2>2. Міні-тест</h2>
+                <p>Оберати правильну відповідь на кожне питання.</p>
+
+                <ol>
+                  <li>
+                    <b>Чому дорівнює <i>sin</i><sup>2</sup>&alpha; + <i>cos</i><sup>2</sup>&alpha;?</b>
+                    <ol type="a">
+                      <li>0</li>
+                      <li><mark>1</mark></li>
+                      <li>2</li>
+                      <li>&alpha;</li>
+                    </ol>
+                  </li>
+                  <li>
+                    <b>Який знак позначає нестрогу нерівність?</b>
+                    <ol type="a">
+                      <li>&lt;</li>
+                      <li>&gt;</li>
+                      <li><mark>&le;</mark></li>
+                      <li>&ne;</li>
+                    </ol>
+                  </li>
+                </ol>
+            </td>
+          </tr>
+        </table>
+
+        <br>
+
+        <!-- таблиця успішності -->
+        <table width="100%" border="1">
+          <tr>
+            <td>
+                <h2>3. Успішність студентів 3-го курсу</h2>
+
+                <table border="1">
+                  <caption><b>Таблиця 1.</b> Підсумкові бали</caption>
+                  <thead>
+                    <tr>
+                      <th rowspan="2">№</th>
+                      <th rowspan="2">ПІБ студента</th>
+                      <th colspan="4">Дисципліна</th>
+                      <th rowspan="2">Середній бал</th>
+                    </tr>
+                    <tr>
+                      <th>Архітектура компʼютерів</th>
+                      <th>Бази даних</th>
+                      <th>Теорія ймовірностей</th>
+                      <th>Системне програмування</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr align="center">
+                      <td>1</td>
+                      <td align="left">Коваленко Олена</td>
+                      <td>95</td>
+                      <td>88</td>
+                      <td>91</td>
+                      <td>84</td>
+                      <td><b>89,5</b></td>
+                    </tr>
+                    <tr align="center">
+                      <td>2</td>
+                      <td align="left">Шевчук Андрій</td>
+                      <td>78</td>
+                      <td>82</td>
+                      <td>70</td>
+                      <td>90</td>
+                      <td><b>80,0</b></td>
+                    </tr>
+                    <tr align="center">
+                      <td>3</td>
+                      <td align="left">Бондар Марія</td>
+                      <td>100</td>
+                      <td>93</td>
+                      <td>87</td>
+                      <td>96</td>
+                      <td><b>94,0</b></td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr align="center">
+                      <td colspan="2" align="right"><b>Середнє по групі:</b></td>
+                      <td>91,0</td>
+                      <td>87,7</td>
+                      <td>82,7</td>
+                      <td>90,0</td>
+                      <td><b>87,8</b></td>
+                    </tr>
+                  </tfoot>
+                </table>
+            </td>
+          </tr>
+        </table>
+
+        <br>
+
+        <!-- форма реєстрації -->
+        <table width="100%" border="1">
+          <tr>
+            <td>
+                <h2>4. Реєстрація відвідувача сайту</h2>
+
+                <form action="#" method="post">
+                  <fieldset>
+                    <legend><b>Особисті дані</b></legend>
+                    <table border="0" cellpadding="4">
+                      <tr>
+                        <td><label for="fullname">ПІБ *</label></td>
+                        <td><input type="text" id="fullname" name="fullname" size="30" placeholder="Іваненко Іван Іванович" required></td>
+                      </tr>
+                      <tr>
+                        <td><label for="course">Курс</label></td>
+                        <td>
+                          <select id="course" name="course">
+                            <option value="1">1 курс</option>
+                            <option value="2">2 курс</option>
+                            <option value="3" selected>3 курс</option>
+                            <option value="4">4 курс</option>
+                            <option value="master">Магістратура</option>
+                          </select>
+                        </td>
+                      </tr>
+                    </table>
+                  </fieldset>
+
+                  <br>
+
+                  <fieldset>
+                    <legend><b>Дані облікового запису</b></legend>
+                    <table border="0" cellpadding="4">
+                      <tr>
+                        <td><label for="email">E-mail *</label></td>
+                        <td><input type="email" id="email" name="email" size="30" placeholder="student@nure.ua" required></td>
+                      </tr>
+                      <tr>
+                        <td><label for="password">Пароль *</label></td>
+                        <td><input type="password" id="password" name="password" size="20" minlength="8" required></td>
+                      </tr>
+                    </table>
+                  </fieldset>
+
+                  <p>
+                    <input type="submit" value="Зареєструватися">
+                    <input type="reset" value="Очистити форму">
+                  </p>
+                </form>
+            </td>
+          </tr>
+        </table>
+    </td>
+
+    <!-- SIDEBAR -->
+    <td width="30%" valign="top">
+      <aside>
+            <p align="center"><b>Наш університет</b></p>
+            <p align="center">
+             <a href="https://nure.ua/">
+                <img src="assets/logo.png" width="52" height="52"
+                    alt="Банер ХНУРЕ &mdash; перейти на офіційний сайт університету">
+            </a>
+            </p> 
+      </aside>
+    </td>
+  </tr>
+
+</table>
+
+</body>
+</html>

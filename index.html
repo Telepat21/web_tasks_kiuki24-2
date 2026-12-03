@@ -3,95 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Фотогалерея клубу «Вершина»</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- defer: скрипт виконається після того, як браузер розбере весь HTML -->
-  <script src="js/script.js" defer></script>
+  <title>Лабораторні роботи з веб-розробки</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #2b2b2b;
+      background-color: #f4f1ea;
+    }
+
+    header {
+      padding: 32px 16px;
+      background-color: #1f3b2c;
+      color: #d9e8d4;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      color: #ffffff;
+    }
+
+    header p {
+      margin: 0;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    .labs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .lab-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 20px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .lab-card:hover,
+    .lab-card:focus-visible {
+      border-color: #66c84e;
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    .lab-number {
+      display: inline-block;
+      align-self: flex-start;
+      margin-bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #1f3b2c;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .lab-card h2 {
+      margin: 0 0 8px;
+      color: #1f3b2c;
+      font-size: 20px;
+    }
+
+    .lab-card p {
+      flex: 1;
+      margin: 0 0 16px;
+      line-height: 1.45;
+    }
+
+    .lab-open {
+      color: #2f7d1f;
+      font-weight: bold;
+    }
+
+    footer {
+      padding: 16px;
+      color: #6b6b6b;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
 
-  <header class="site-header">
-    <h1>Фотогалерея клубу «Вершина»</h1>
-    <p>Клацніть на фото, щоб вибрати його. Потім змініть його місце кнопками
-      «Вище» / «Нижче» або налаштуйте параметри на панелі праворуч.</p>
+  <header>
+    <h1>Лабораторні роботи з веб-розробки</h1>
+    <p>Група КІУКІ-24-2, ХНУРЕ</p>
   </header>
 
-  <main class="layout">
-
-    <!-- ===== Галерея: зображення розміщені вертикально ===== -->
-    <section class="gallery-section">
-      <h2>Галерея</h2>
-
-      <ol id="gallery" class="gallery">
-        <li tabindex="0">
-          <figure>
-            <img src="assets/mountains.svg" width="300" height="200" alt="Світанок у Карпатах">
-            <figcaption>Світанок у Карпатах</figcaption>
-          </figure>
-        </li>
-        <li tabindex="0">
-          <figure>
-            <img src="assets/lake.svg" width="300" height="200" alt="Гірське озеро">
-            <figcaption>Гірське озеро</figcaption>
-          </figure>
-        </li>
-        <li tabindex="0">
-          <figure>
-            <img src="assets/forest.svg" width="300" height="200" alt="Смерековий ліс">
-            <figcaption>Смерековий ліс</figcaption>
-          </figure>
-        </li>
-        <li tabindex="0">
-          <figure>
-            <img src="assets/campfire.svg" width="300" height="200" alt="Вогнище під зорями">
-            <figcaption>Вогнище під зорями</figcaption>
-          </figure>
-        </li>
-        <li tabindex="0">
-          <figure>
-            <img src="assets/tent.svg" width="300" height="200" alt="Табір біля річки">
-            <figcaption>Табір біля річки</figcaption>
-          </figure>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ===== Панель керування ===== -->
-    <aside class="panel">
-      <h2>Керування</h2>
-
-      <p id="status" class="status" aria-live="polite">Зображення не вибрано</p>
-
-      <div class="move-buttons">
-        <button type="button" id="btn-up" disabled>&#9650; Вище</button>
-        <button type="button" id="btn-down" disabled>&#9660; Нижче</button>
-      </div>
-
-      <form id="params-form" autocomplete="off">
-        <!-- disabled на fieldset вимикає всі поля всередині, поки фото не вибрано -->
-        <fieldset id="params" disabled>
-          <legend>Параметри зображення</legend>
-
-          <label for="img-width">Ширина, px</label>
-          <input type="number" id="img-width" name="width" min="50" max="800" step="10">
-
-          <label for="img-height">Висота, px</label>
-          <input type="number" id="img-height" name="height" min="50" max="600" step="10">
-
-          <label for="img-border">Товщина рамки, px</label>
-          <input type="number" id="img-border" name="border" min="0" max="20" step="1">
-
-          <label for="img-alt">Альтернативний текст</label>
-          <input type="text" id="img-alt" name="alt" maxlength="80" required>
-
-          <p id="form-error" class="form-error" aria-live="polite"></p>
-
-          <button type="button" id="btn-reset">Скинути параметри</button>
-        </fieldset>
-      </form>
-    </aside>
-
+  <main>
+    <ul class="labs">
+      <li>
+        <a class="lab-card" href="lab1/">
+          <span class="lab-number">Лабораторна №1</span>
+          <h2>HTML</h2>
+          <p>Двоколонкова сторінка на таблицях без CSS: форматований текст,
+            список, таблиця, форма та банер-посилання.</p>
+          <span class="lab-open">Відкрити &rarr;</span>
+        </a>
+      </li>
+      <li>
+        <a class="lab-card" href="lab2/">
+          <span class="lab-number">Лабораторна №2</span>
+          <h2>CSS</h2>
+          <p>Сайт туристичного клубу: селектори, позиціонування, float,
+            Flexbox та стилізовані чекбокси.</p>
+          <span class="lab-open">Відкрити &rarr;</span>
+        </a>
+      </li>
+      <li>
+        <a class="lab-card" href="lab3/">
+          <span class="lab-number">Лабораторна №3</span>
+          <h2>JavaScript</h2>
+          <p>Фотогалерея: вибір фото, кнопки «Вище» / «Нижче» та зміна
+            ширини, висоти, рамки й альтернативного тексту.</p>
+          <span class="lab-open">Відкрити &rarr;</span>
+        </a>
+      </li>
+    </ul>
   </main>
+
+  <footer>
+    Кожна робота відкривається окремою сторінкою.
+  </footer>
 
 </body>
 </html>
