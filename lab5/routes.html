@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Маршрути — Карпатські стежки</title>
+  <meta name="description" content="Шість популярних маршрутів Українськими Карпатами: від прогулянки до озера Синевир до кількаденного переходу Чорногірським хребтом.">
+  <meta name="theme-color" content="#1f3b2c">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><img src="images/favicon.svg" alt="" width="36" height="36">Карпатські стежки</a>
+      <nav aria-label="Головне меню">
+        <ul class="nav-list">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="routes.html" aria-current="page">Маршрути</a></li>
+          <li><a href="gear.html">Спорядження</a></li>
+          <li><a href="safety.html">Безпека</a></li>
+          <li><a href="about.html">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-title">
+      <h1>Маршрути</h1>
+      <p class="lead">Шість популярних напрямків для першого знайомства з Карпатами. Відстані та час орієнтовні: вони залежать від погоди, вашого темпу й обраної стежки.</p>
+    </div>
+
+    <fieldset class="filter" data-filter hidden>
+      <legend>Показати маршрути за складністю</legend>
+      <div class="filter-buttons">
+        <button type="button" class="button" data-level="all" aria-pressed="true">Усі</button>
+        <button type="button" class="button" data-level="easy" aria-pressed="false">Легкі</button>
+        <button type="button" class="button" data-level="medium" aria-pressed="false">Середні</button>
+        <button type="button" class="button" data-level="hard" aria-pressed="false">Складні</button>
+      </div>
+      <p class="status" role="status" data-filter-status></p>
+    </fieldset>
+
+    <ul class="grid grid-3" data-routes>
+      <li data-level="easy" id="synevyr">
+        <article class="card">
+          <img src="images/synevyr.svg" alt="Ілюстрація: велике гірське озеро серед смерекового лісу з острівцем посередині" width="600" height="340" decoding="async">
+          <div class="card-body">
+            <span class="badge badge-easy">Легкий</span>
+            <h2 class="h3">Озеро Синевир</h2>
+            <dl class="facts">
+              <dt>Висота</dt><dd>≈ 989 м над рівнем моря</dd>
+              <dt>Довжина</dt><dd>≈ 2 км прогулянковою стежкою</dd>
+              <dt>Час</dt><dd>1–2 години</dd>
+              <dt>Область</dt><dd>Закарпатська</dd>
+            </dl>
+            <p>Найбільше озеро Українських Карпат, яке називають «Морським оком». Лежить на території національного природного парку «Синевир», тому вхід платний, а купатися заборонено.</p>
+          </div>
+        </article>
+      </li>
+
+      <li data-level="medium" id="borzhava">
+        <article class="card">
+          <img src="images/borzhava.svg" alt="Ілюстрація: широкі трав'янисті полонини з пологими вершинами та стежкою" width="600" height="340" loading="lazy" decoding="async">
+          <div class="card-body">
+            <span class="badge badge-medium">Середній</span>
+            <h2 class="h3">Полонина Боржава</h2>
+            <dl class="facts">
+              <dt>Вершина</dt><dd>Великий Верх, 1598 м</dd>
+              <dt>Довжина</dt><dd>≈ 16 км (одноденний варіант)</dd>
+              <dt>Набір висоти</dt><dd>≈ 950 м</dd>
+              <dt>Старт</dt><dd>с. Пилипець</dd>
+            </dl>
+            <p>Безлісий хребет, найвища точка якого — гора Стій (1681 м), із широкими полонинами та панорамами на всі боки. Влітку тут багато чорниць, але немає тіні й мало джерел, тож воду беріть із собою.</p>
+          </div>
+        </article>
+      </li>
+
+      <li data-level="medium" id="hoverla">
+        <article class="card">
+          <img src="images/hoverla.svg" alt="Ілюстрація: вершина Говерли з прапором України" width="600" height="340" loading="lazy" decoding="async">
+          <div class="card-body">
+            <span class="badge badge-medium">Середній</span>
+            <h2 class="h3">Говерла</h2>
+            <dl class="facts">
+              <dt>Висота</dt><dd>2061 м — найвища точка України</dd>
+              <dt>Довжина</dt><dd>≈ 8–9 км туди й назад</dd>
+              <dt>Час</dt><dd>4–6 годин</dd>
+              <dt>Старт</dt><dd>база «Заросляк»</dd>
+            </dl>
+            <p>Найпопулярніша вершина країни. Стежку добре марковано, але останній відрізок крутий і кам'янистий. У вихідні тут людно, тож вирушайте зранку.</p>
+          </div>
+        </article>
+      </li>
+
+      <li data-level="medium" id="nesamovyte">
+        <article class="card">
+          <img src="images/nesamovyte.svg" alt="Ілюстрація: високогірне озеро в улоговині між вершинами" width="600" height="340" loading="lazy" decoding="async">
+          <div class="card-body">
+            <span class="badge badge-medium">Середній</span>
+            <h2 class="h3">Озеро Несамовите</h2>
+            <dl class="facts">
+              <dt>Висота</dt><dd>≈ 1750 м</dd>
+              <dt>Довжина</dt><dd>≈ 14 км туди й назад</dd>
+              <dt>Час</dt><dd>6–7 годин</dd>
+              <dt>Старт</dt><dd>база «Заросляк»</dd>
+            </dl>
+            <p>Невелике льодовикове озеро під горою Туркул на Чорногірському хребті. За легендою, тут живуть душі грішників, тому кидати каміння у воду не можна.</p>
+          </div>
+        </article>
+      </li>
+
+      <li data-level="hard" id="petros">
+        <article class="card">
+          <img src="images/petros.svg" alt="Ілюстрація: гостра вершина Петроса на тлі вечірнього неба" width="600" height="340" loading="lazy" decoding="async">
+          <div class="card-body">
+            <span class="badge badge-hard">Складний</span>
+            <h2 class="h3">Петрос</h2>
+            <dl class="facts">
+              <dt>Висота</dt><dd>2020 м</dd>
+              <dt>Довжина</dt><dd>≈ 14 км туди й назад</dd>
+              <dt>Набір висоти</dt><dd>≈ 1200 м</dd>
+              <dt>Старт</dt><dd>с. Кваси або с. Лазещина</dd>
+            </dl>
+            <p>Одна з найвищих вершин України з дуже крутим підйомом. Погода тут змінюється швидко: за туману легко збитися зі стежки, тому потрібен досвід орієнтування.</p>
+          </div>
+        </article>
+      </li>
+
+      <li data-level="hard" id="chornohora">
+        <article class="card">
+          <img src="images/pip-ivan.svg" alt="Ілюстрація: довгий гірський хребет із будівлею колишньої обсерваторії на вершині" width="600" height="340" loading="lazy" decoding="async">
+          <div class="card-body">
+            <span class="badge badge-hard">Складний</span>
+            <h2 class="h3">Чорногірський хребет: Говерла — Піп Іван</h2>
+            <dl class="facts">
+              <dt>Найвища точка</dt><dd>Піп Іван Чорногірський, 2028 м</dd>
+              <dt>Довжина</dt><dd>≈ 30 км</dd>
+              <dt>Час</dt><dd>2–3 дні з ночівлею в наметі</dd>
+              <dt>Старт</dt><dd>база «Заросляк»</dd>
+            </dl>
+            <p>Класичний перехід найвищим хребтом Українських Карпат. На вершині Піп Іван стоїть будівля колишньої обсерваторії, яку називають «Білий слон».</p>
+          </div>
+        </article>
+      </li>
+    </ul>
+
+    <section class="section" aria-labelledby="levels-title">
+      <h2 id="levels-title">Як ми оцінюємо складність</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Рівні складності маршрутів</caption>
+          <thead>
+            <tr>
+              <th scope="col">Рівень</th>
+              <th scope="col">Кому підходить</th>
+              <th scope="col">Набір висоти</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Легкий</th>
+              <td>Усім, зокрема родинам із дітьми</td>
+              <td>до 300 м</td>
+            </tr>
+            <tr>
+              <th scope="row">Середній</th>
+              <td>Людям із базовою фізичною підготовкою</td>
+              <td>300–1000 м</td>
+            </tr>
+            <tr>
+              <th scope="row">Складний</th>
+              <td>Туристам із досвідом походів і орієнтування</td>
+              <td>понад 1000 м або кілька днів</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 «Карпатські стежки». Навчальний проєкт: лабораторна робота №5, група КІУКІ-24-2, ХНУРЕ.</p>
+      <p>Код поширюється за <a href="about.html#license">ліцензією MIT</a>. Усі ілюстрації намальовані автором у форматі SVG.</p>
+    </div>
+  </footer>
+</body>
+</html>

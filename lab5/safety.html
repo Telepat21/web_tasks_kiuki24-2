@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Безпека в горах — Карпатські стежки</title>
+  <meta name="description" content="Правила безпеки в Карпатах, номери екстрених служб і калькулятор часу на маршрут.">
+  <meta name="theme-color" content="#1f3b2c">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><img src="images/favicon.svg" alt="" width="36" height="36">Карпатські стежки</a>
+      <nav aria-label="Головне меню">
+        <ul class="nav-list">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="routes.html">Маршрути</a></li>
+          <li><a href="gear.html">Спорядження</a></li>
+          <li><a href="safety.html" aria-current="page">Безпека</a></li>
+          <li><a href="about.html">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-title">
+      <h1>Безпека в горах</h1>
+      <p class="lead">Гори не прощають поспіху. Кілька простих правил допоможуть повернутися з походу з гарними спогадами, а не з пригодами.</p>
+    </div>
+
+    <section class="section" aria-labelledby="sos-title">
+      <h2 id="sos-title">Екстрені номери</h2>
+      <p class="alert">Якщо ви заблукали або хтось травмувався, не рухайтеся навмання. Зателефонуйте за номером нижче, назвіть маршрут, останню відому точку та стан постраждалих.</p>
+      <ul class="numbers">
+        <li><a class="num" href="tel:112">112</a>Єдиний номер екстрених служб</li>
+        <li><a class="num" href="tel:101">101</a>Державна служба з надзвичайних ситуацій</li>
+        <li><a class="num" href="tel:103">103</a>Екстрена медична допомога</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="rules-title">
+      <h2 id="rules-title">Десять правил туриста</h2>
+      <ol>
+        <li>Перевіряйте прогноз погоди напередодні та вранці перед виходом.</li>
+        <li>Не ходіть у гори наодинці, особливо на незнайомі маршрути.</li>
+        <li>Повідомте рідним маршрут і час, коли плануєте повернутися.</li>
+        <li>Тримайтеся маркованих стежок і не скорочуйте шлях схилами.</li>
+        <li>Вирушайте зранку та плануйте повернення до темряви.</li>
+        <li>Під час грози спустіться з відкритого хребта й тримайтеся подалі від окремих дерев.</li>
+        <li>Якщо погода різко погіршилась, повертайтеся: вершина нікуди не подінеться.</li>
+        <li>Не пийте воду з непевних джерел без кип'ятіння або фільтра.</li>
+        <li>Не розпалюйте вогонь поза облаштованими місцями та в заповідних зонах.</li>
+        <li>Поважайте правила національних парків і не залишайте сміття.</li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="calc-title">
+      <h2 id="calc-title">Калькулятор часу на маршрут</h2>
+      <p>Розрахунок за правилом Нейсміта: година на кожні 5 км шляху плюс година на кожні 600 м набору висоти. Калькулятор додає 25 % часу на привали й годину запасу, а за часом заходу сонця підказує, коли найпізніше варто вирушати.</p>
+
+      <form data-calc>
+        <div class="form-grid">
+          <div class="field">
+            <label for="distance">Відстань, км</label>
+            <input id="distance" name="distance" type="number" min="0.5" max="100" step="0.5" value="9" required aria-describedby="distance-hint">
+            <p class="hint" id="distance-hint">Увесь шлях, туди й назад.</p>
+          </div>
+          <div class="field">
+            <label for="ascent">Набір висоти, м</label>
+            <input id="ascent" name="ascent" type="number" min="0" max="5000" step="10" value="760" required>
+          </div>
+          <div class="field">
+            <label for="pace">Темп групи</label>
+            <select id="pace" name="pace">
+              <option value="1.3">Повільний (з дітьми, новачки)</option>
+              <option value="1" selected>Звичайний</option>
+              <option value="0.85">Швидкий (досвідчені)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sunset">Захід сонця</label>
+            <input id="sunset" name="sunset" type="time" value="20:30" required>
+          </div>
+        </div>
+        <button type="submit" class="button">Розрахувати</button>
+        <output class="result" for="distance ascent pace sunset" data-calc-result hidden></output>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 «Карпатські стежки». Навчальний проєкт: лабораторна робота №5, група КІУКІ-24-2, ХНУРЕ.</p>
+      <p>Код поширюється за <a href="about.html#license">ліцензією MIT</a>. Усі ілюстрації намальовані автором у форматі SVG.</p>
+    </div>
+  </footer>
+</body>
+</html>

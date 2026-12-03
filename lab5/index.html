@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карпатські стежки — путівник для початківців</title>
+  <meta name="description" content="Путівник для тих, хто вперше йде в похід Українськими Карпатами: популярні маршрути, список спорядження та правила безпеки в горах.">
+  <meta name="theme-color" content="#1f3b2c">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><img src="images/favicon.svg" alt="" width="36" height="36">Карпатські стежки</a>
+      <nav aria-label="Головне меню">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Головна</a></li>
+          <li><a href="routes.html">Маршрути</a></li>
+          <li><a href="gear.html">Спорядження</a></li>
+          <li><a href="safety.html">Безпека</a></li>
+          <li><a href="about.html">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <img src="images/hero.svg" alt="Ілюстрація: кілька рядів карпатських хребтів, сонце над вершинами та ялини на передньому плані" width="1200" height="520" fetchpriority="high">
+    </div>
+
+    <div class="container">
+      <section class="hero-text" aria-labelledby="intro-title">
+        <h1 id="intro-title">Карпатські стежки</h1>
+        <p>Путівник для тих, хто вперше збирається в похід Українськими Карпатами. Тут зібрано популярні маршрути різної складності, список речей у рюкзак і головні правила безпеки в горах.</p>
+        <div class="actions">
+          <a class="button" href="routes.html">Обрати маршрут</a>
+          <a class="button button-secondary" href="gear.html">Зібрати рюкзак</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="why-title">
+        <h2 id="why-title">Чому саме Карпати?</h2>
+        <ul class="grid grid-3">
+          <li class="feature">
+            <h3>Доступні вершини</h3>
+            <p>Більшість популярних маршрутів не потребують альпіністського спорядження: досить гарної фізичної форми, зручного взуття та уважності.</p>
+          </li>
+          <li class="feature">
+            <h3>Жива природа</h3>
+            <p>Смерекові ліси, полонини з чорницею, високогірні озера та рідкісні рослини, які охороняють національні парки й заповідники.</p>
+          </li>
+          <li class="feature">
+            <h3>Культура краю</h3>
+            <p>Гуцульські та бойківські села, дерев'яні церкви, ремесла й кухня, з якими можна познайомитися дорогою до гір.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="popular-title">
+        <h2 id="popular-title">Популярні маршрути</h2>
+        <ul class="grid grid-3">
+          <li>
+            <article class="card">
+              <img src="images/hoverla.svg" alt="Ілюстрація: вершина Говерли з прапором України" width="600" height="340" loading="lazy" decoding="async">
+              <div class="card-body">
+                <span class="badge badge-medium">Середній</span>
+                <h3>Говерла, 2061 м</h3>
+                <p>Найвища точка України. Класичний одноденний маршрут від бази «Заросляк».</p>
+                <a class="more" href="routes.html#hoverla">Детальніше про Говерлу</a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card">
+              <img src="images/nesamovyte.svg" alt="Ілюстрація: високогірне озеро в улоговині між вершинами" width="600" height="340" loading="lazy" decoding="async">
+              <div class="card-body">
+                <span class="badge badge-medium">Середній</span>
+                <h3>Озеро Несамовите</h3>
+                <p>Озеро на висоті близько 1750 м під горою Туркул, оповите легендами.</p>
+                <a class="more" href="routes.html#nesamovyte">Детальніше про Несамовите</a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card">
+              <img src="images/synevyr.svg" alt="Ілюстрація: велике гірське озеро серед смерекового лісу" width="600" height="340" loading="lazy" decoding="async">
+              <div class="card-body">
+                <span class="badge badge-easy">Легкий</span>
+                <h3>Озеро Синевир</h3>
+                <p>Найбільше озеро Українських Карпат. Спокійна прогулянка, яка підійде й для дітей.</p>
+                <a class="more" href="routes.html#synevyr">Детальніше про Синевир</a>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="steps-title">
+        <h2 id="steps-title">Перед першим походом</h2>
+        <ol>
+          <li>Оберіть маршрут, який відповідає вашій підготовці, на сторінці <a href="routes.html">«Маршрути»</a>.</li>
+          <li>Розрахуйте час на дорогу та перевірте прогноз погоди за допомогою калькулятора на сторінці <a href="safety.html#calc-title">«Безпека»</a>.</li>
+          <li>Зберіть рюкзак за <a href="gear.html">інтерактивним списком спорядження</a>.</li>
+          <li>Повідомте рідних про маршрут і час повернення та збережіть номери екстрених служб.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 «Карпатські стежки». Навчальний проєкт: лабораторна робота №5, група КІУКІ-24-2, ХНУРЕ.</p>
+      <p>Код поширюється за <a href="about.html#license">ліцензією MIT</a>. Усі ілюстрації намальовані автором у форматі SVG.</p>
+    </div>
+  </footer>
+</body>
+</html>

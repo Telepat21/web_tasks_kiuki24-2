@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Спорядження — Карпатські стежки</title>
+  <meta name="description" content="Інтерактивний список спорядження для одноденного походу в Карпати: одяг, рюкзак, їжа, вода й аптечка.">
+  <meta name="theme-color" content="#1f3b2c">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><img src="images/favicon.svg" alt="" width="36" height="36">Карпатські стежки</a>
+      <nav aria-label="Головне меню">
+        <ul class="nav-list">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="routes.html">Маршрути</a></li>
+          <li><a href="gear.html" aria-current="page">Спорядження</a></li>
+          <li><a href="safety.html">Безпека</a></li>
+          <li><a href="about.html">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-title">
+      <h1>Спорядження</h1>
+      <p class="lead">Список речей для одноденного походу влітку. Позначайте те, що вже поклали в рюкзак: браузер запам'ятає позначки, навіть якщо закрити сторінку.</p>
+    </div>
+
+    <div class="progress-wrap" data-progress hidden>
+      <span id="progress-label" data-progress-text>Зібрано 0 речей</span>
+      <progress max="100" value="0" aria-labelledby="progress-label" data-progress-bar></progress>
+    </div>
+
+    <form class="two-cols" data-checklist aria-label="Список спорядження">
+      <section class="section" aria-labelledby="clothes-title">
+        <h2 id="clothes-title">Одяг і взуття</h2>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="boots"><span>Трекінгові черевики<small>Розношені, з рельєфною підошвою та фіксацією щиколотки.</small></span></label></li>
+          <li><label><input type="checkbox" name="socks"><span>Запасні шкарпетки<small>Вовняні або синтетичні, не бавовняні.</small></span></label></li>
+          <li><label><input type="checkbox" name="fleece"><span>Флісова кофта<small>На вершині навіть улітку буває +5 °C і сильний вітер.</small></span></label></li>
+          <li><label><input type="checkbox" name="rain"><span>Дощовик або мембранна куртка<small>Гроза в Карпатах — звична справа після обіду.</small></span></label></li>
+          <li><label><input type="checkbox" name="hat"><span>Головний убір<small>Панама від сонця й тонка шапка від вітру.</small></span></label></li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="pack-title">
+        <h2 id="pack-title">Рюкзак і навігація</h2>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="backpack"><span>Рюкзак на 20–30 л<small>З поясним ременем і чохлом від дощу.</small></span></label></li>
+          <li><label><input type="checkbox" name="map"><span>Офлайн-карта маршруту<small>Завантажена в телефон заздалегідь: у горах часто немає зв'язку.</small></span></label></li>
+          <li><label><input type="checkbox" name="powerbank"><span>Заряджений павербанк і кабель</span></label></li>
+          <li><label><input type="checkbox" name="headlamp"><span>Налобний ліхтарик<small>Навіть якщо плануєте повернутися засвітла.</small></span></label></li>
+          <li><label><input type="checkbox" name="poles"><span>Трекінгові палиці<small>Знімають навантаження з колін на спусках.</small></span></label></li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="food-title">
+        <h2 id="food-title">Їжа та вода</h2>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="water"><span>Вода: щонайменше 1,5 л на людину</span></label></li>
+          <li><label><input type="checkbox" name="snacks"><span>Перекус: горіхи, сухофрукти, батончики</span></label></li>
+          <li><label><input type="checkbox" name="lunch"><span>Обід: бутерброди або термос із гарячим</span></label></li>
+          <li><label><input type="checkbox" name="trash"><span>Пакет для сміття<small>Усе, що принесли в гори, забираємо з собою.</small></span></label></li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="aid-title">
+        <h2 id="aid-title">Аптечка й документи</h2>
+        <ul class="checklist">
+          <li><label><input type="checkbox" name="plasters"><span>Пластирі та засіб від мозолів</span></label></li>
+          <li><label><input type="checkbox" name="bandage"><span>Бинт, антисептик, знеболювальне</span></label></li>
+          <li><label><input type="checkbox" name="sunscreen"><span>Сонцезахисний крем і окуляри</span></label></li>
+          <li><label><input type="checkbox" name="documents"><span>Документ, що посвідчує особу, і гроші<small>Для оплати входу в національні парки та на випадок перевірки.</small></span></label></li>
+        </ul>
+      </section>
+
+      <div class="actions">
+        <button type="reset" class="button button-secondary">Очистити всі позначки</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 «Карпатські стежки». Навчальний проєкт: лабораторна робота №5, група КІУКІ-24-2, ХНУРЕ.</p>
+      <p>Код поширюється за <a href="about.html#license">ліцензією MIT</a>. Усі ілюстрації намальовані автором у форматі SVG.</p>
+    </div>
+  </footer>
+</body>
+</html>

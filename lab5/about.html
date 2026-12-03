@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Про проєкт — Карпатські стежки</title>
+  <meta name="description" content="Про навчальний проєкт «Карпатські стежки»: мета, технології, джерела матеріалів і ліцензія.">
+  <meta name="theme-color" content="#1f3b2c">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><img src="images/favicon.svg" alt="" width="36" height="36">Карпатські стежки</a>
+      <nav aria-label="Головне меню">
+        <ul class="nav-list">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="routes.html">Маршрути</a></li>
+          <li><a href="gear.html">Спорядження</a></li>
+          <li><a href="safety.html">Безпека</a></li>
+          <li><a href="about.html" aria-current="page">Про проєкт</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-title">
+      <h1>Про проєкт</h1>
+      <p class="lead">«Карпатські стежки» — навчальний вебсайт, створений у межах лабораторної роботи №5 з веб-розробки (група КІУКІ-24-2, Харківський національний університет радіоелектроніки).</p>
+    </div>
+
+    <div class="two-cols">
+      <section class="section" aria-labelledby="goal-title">
+        <h2 id="goal-title">Мета</h2>
+        <p>Зібрати в одному місці коротку й зрозумілу інформацію для людей, які вперше вирушають у похід Українськими Карпатами: куди піти, що взяти з собою і як не наразити себе на небезпеку.</p>
+        <p>Водночас проєкт демонструє навички адаптивної верстки, роботи з семантичною розміткою, доступністю та оптимізацією швидкості завантаження.</p>
+      </section>
+
+      <section class="section" aria-labelledby="tech-title">
+        <h2 id="tech-title">Технології</h2>
+        <ul>
+          <li>HTML5 із семантичними елементами та атрибутами ARIA;</li>
+          <li>CSS3: змінні, Grid, Flexbox, медіазапити;</li>
+          <li>JavaScript без бібліотек: фільтр маршрутів, чек-лист і калькулятор;</li>
+          <li>ілюстрації у векторному форматі SVG;</li>
+          <li>хостинг на GitHub Pages.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="section" aria-labelledby="sources-title">
+      <h2 id="sources-title">Джерела матеріалів</h2>
+      <ul>
+        <li>Усі ілюстрації та значок сайту намальовані автором у форматі SVG спеціально для цього проєкту.</li>
+        <li>Тексти написані автором. Висоти вершин і назви звірено з відкритими довідковими джерелами, зокрема з українською <a href="https://uk.wikipedia.org/">Вікіпедією</a>.</li>
+        <li>Правило розрахунку часу на маршрут запропонував шотландський альпініст Вільям Нейсміт у 1892 році.</li>
+        <li>Шрифти системні, сторонні бібліотеки та сервіси не використовуються.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="license" aria-labelledby="license-title">
+      <h2 id="license-title">Ліцензія</h2>
+      <p>Вихідний код і ілюстрації сайту поширюються за ліцензією MIT: їх можна вільно використовувати, змінювати та поширювати за умови збереження повідомлення про авторські права. Повний текст ліцензії міститься у файлі <code>LICENSE</code> у репозиторії проєкту.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 «Карпатські стежки». Навчальний проєкт: лабораторна робота №5, група КІУКІ-24-2, ХНУРЕ.</p>
+      <p>Код поширюється за <a href="about.html#license">ліцензією MIT</a>. Усі ілюстрації намальовані автором у форматі SVG.</p>
+    </div>
+  </footer>
+</body>
+</html>
